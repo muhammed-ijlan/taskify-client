@@ -20,10 +20,8 @@ const theme = createTheme({
         h1: { fontSize: "50px", fontWeight: 600 },
         h2: { fontSize: "32px", fontWeight: 600 },
         h3: { fontSize: "24px", fontWeight: 600 },
-        body1: { fontSize: "18px" },
+        body1: { fontSize: "16px" },
     },
-
-
 });
 
 export default theme;

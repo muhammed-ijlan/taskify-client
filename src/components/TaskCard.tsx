@@ -9,6 +9,7 @@ import {
   Stack,
 } from "@mui/material";
 import { Delete, Edit } from "@mui/icons-material";
+import moment from "moment";
 
 type TaskCardProps = {
   title: string;
@@ -109,7 +110,7 @@ const TaskCard = ({
             <Typography
               sx={{ fontSize: "14px", color: "#6b7280", fontWeight: 400 }}
             >
-              Due: {dueDate}
+              Due: {moment(dueDate).format("DD/MM/YYYY")}
             </Typography>
             <Chip
               label={priority}

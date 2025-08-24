@@ -43,7 +43,7 @@ const TaskFilter = ({ onFilterChange }: FilterProps) => {
     >
       <FormControl fullWidth>
         <Typography variant="body1" mb={1}>
-          Filter by Priority
+          Filter by Status
         </Typography>
 
         <Select
