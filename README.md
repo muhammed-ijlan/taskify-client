@@ -1,63 +1,33 @@
+# Taskify client
 
-## ⚙️ Setup Instructions
+A React and Vite frontend for managing tasks. Create, edit, and delete tasks, and filter the list by status or priority. The client listens for task changes over Socket.IO.
 
-### 1️⃣ Clone the Repository
-```bash
+## Run locally
+
+The lockfile pins Vite 7, which requires Node.js 20.19+ on the 20.x line or 22.12 or later. Use a supported Node.js LTS release that meets that requirement.
+
+```sh
 git clone https://github.com/muhammed-ijlan/taskify-client.git
-cd realtime-app
-````
-
-### 2️⃣ Install Dependencies
-
-* **Frontend**
-
-```bash
-npm install
+cd taskify-client
+npm ci
 ```
 
-## 📦 Use Environment Variables
+Start the companion [Taskify server](https://github.com/muhammed-ijlan/taskify-server) separately. In the client repository root, create a `.env.local` file with the server's base URL. For example, if the backend is running on its default local port:
 
-* **VITE_APP_API_URI:** your-uri
-
-
----
-
-## ▶️ Run the App
-
-* Start **Frontend**
-
-```bash
-cd frontend
-npm run dev
+```dotenv
+VITE_APP_API_URI=http://localhost:3000
 ```
 
-Frontend runs by default on **[http://localhost:5173](http://localhost:5173)**
+The same URL is used for HTTP requests and the Socket.IO connection. If your backend uses a different host or port, change the value and restart Vite.
 
----
+Run `npm run dev` from the client repository root, then open the URL printed by Vite (normally [http://localhost:5173](http://localhost:5173)). The Vite server serves the UI; task data and real-time updates still require the backend. If the UI opens but requests fail, check the backend URL and whether it accepts requests from the frontend's origin.
 
-## 🔌 Realtime Features
+## Other commands
 
-* Establishes **socket connection** between client and server
-* Logs client connect/disconnect events
-* Emits events from server → updates UI instantly in React
+- `npm run lint`: run ESLint.
+- `npm run build`: type-check and bundle the client.
+- `npm run preview`: serve the production build locally after building.
 
----
+## License
 
-
-## 📦 Tech Stack
-
-* **Frontend:** React (Vite), Socket.IO Client
-* **Backend:** Node.js, Express, Socket.IO
-* **Realtime Transport:** WebSockets
-
----
-
-## 📌 Notes
-
-* Ensure **CORS is properly configured** in the backend:
-
-
-## 📝 License
-
-This project is licensed under the **MIT License**.
-
+This project is licensed under the MIT License.
